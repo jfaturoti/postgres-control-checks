@@ -1,0 +1,3 @@
+# Roles allowed to be superuser or bypass row-level security.
+# Changes here are reviewed and tracked in version control.
+postgres
