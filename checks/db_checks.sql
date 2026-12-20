@@ -19,11 +19,13 @@ WHERE auth_method IN ('trust', 'password', 'md5', 'ident')
 
 -- EX-DB-03: Remote connections must use TLS ("hostssl"), not plain "host".
 -- Reject rules are deny rules, not exposures, so they are excluded.
+-- Loopback rules (127.0.0.1, ::1, samehost) never leave the machine, so they are excluded too.
 SELECT 'EX-DB-03',
        line_number || ' ' || type || ' ' || coalesce(address, '')
 FROM pg_hba_file_rules
 WHERE type = 'host'
-  AND auth_method <> 'reject';
+  AND auth_method <> 'reject'
+  AND coalesce(address, '') NOT IN ('127.0.0.1', '::1', 'samehost');
 
 -- EX-DB-04: Passwords are stored with SCRAM.
 SELECT 'EX-DB-04', current_setting('password_encryption')
