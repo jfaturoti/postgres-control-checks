@@ -24,7 +24,7 @@ evidence/<timestamp>/           one folder per run, sealed with SHA256SUMS (crea
 | --- | --- | --- |
 | EX-DB-01 | Only approved roles are superuser or bypass row-level security | `pg_roles` minus the approved list |
 | EX-DB-02 | No `trust`, cleartext, `md5`, or `ident` rules in `pg_hba.conf`; no unparsed lines | `pg_hba_file_rules` |
-| EX-DB-03 | Remote connections require TLS (`hostssl`, not `host`) | `pg_hba_file_rules`, excluding `reject` rules |
+| EX-DB-03 | Remote connections require TLS (`hostssl`, not `host`) | `pg_hba_file_rules`, excluding `reject` and loopback rules |
 | EX-DB-04 | Passwords are stored with SCRAM | `password_encryption` |
 | EX-DB-05 | TLS is enabled on the server | `ssl` |
 | EX-DB-06 | Autovacuum is on | `autovacuum` |
@@ -35,12 +35,15 @@ evidence/<timestamp>/           one folder per run, sealed with SHA256SUMS (crea
 
 ## Setup
 
-1. Create a read-only monitoring role. It needs to read `pg_hba_file_rules`, so
-   grant it `pg_read_all_settings`:
+1. Create a read-only monitoring role. `pg_read_all_settings` lets it read settings
+   such as `ssl` and `password_encryption`. Reading `pg_hba_file_rules` is limited to
+   superusers by default, so grant that view and its function explicitly:
 
    ```sql
    CREATE ROLE example_monitor LOGIN;
    GRANT pg_read_all_settings TO example_monitor;
+   GRANT SELECT ON pg_catalog.pg_hba_file_rules TO example_monitor;
+   GRANT EXECUTE ON FUNCTION pg_catalog.pg_hba_file_rules() TO example_monitor;
    ```
 
 2. Copy `config/example.env.example` to `config/example.env` and set the host,
