@@ -1,4 +1,4 @@
-# example-controls
+# postgres-control-checks
 
 An example of automated database control checks for PostgreSQL. A scheduled
 runner executes a set of read-only checks, saves timestamped evidence for each
