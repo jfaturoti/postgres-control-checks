@@ -1,9 +1,5 @@
 # postgres-control-checks
 
-An example of automated database control checks for PostgreSQL. A scheduled
-runner executes a set of read-only checks, saves timestamped evidence for each
-run, and exits non-zero when a check finds an exception or fails to run.
-
 This is an original example built from general PostgreSQL and Bash patterns.
 All names, hosts, and roles are placeholders.
 
