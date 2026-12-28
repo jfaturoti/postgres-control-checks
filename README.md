@@ -1,5 +1,9 @@
 # postgres-control-checks
 
+Automated PostgreSQL control checks. A scheduled, read-only runner tests database and OS
+controls, saves timestamped evidence for each run, and exits non-zero when a check finds an
+exception or fails to run.
+
 This is an original example built from general PostgreSQL and Bash patterns.
 All names, hosts, and roles are placeholders.
 
