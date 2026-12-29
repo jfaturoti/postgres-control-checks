@@ -12,6 +12,13 @@ jobs:
     name: Lint shell scripts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # This repo uses SHA-256 commit IDs, which actions/checkout cannot fetch yet,
+      # so check out with plain git instead.
+      - name: Check out
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q --detach FETCH_HEAD
       - name: shellcheck
         run: shellcheck --severity=warning run_checks.sh checks/os_checks.sh
